@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff0f5">
+    <title>A Little World for Sabeeha 🎀</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- MUSIC BUTTON -->
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+        🎵 Play Music
+    </button>
+    <audio id="birthdayMusic" loop>
+        <source src="assets/birthday-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- SCREEN 1: PASSWORD -->
+    <section class="screen active" id="passwordScreen">
+        <div class="main-card password-card">
+            <div class="top-decoration">🎀 ✨ 🎀</div>
+            <div class="cute-icon">💗</div>
+
+            <p class="eyebrow">A LITTLE SECRET IS WAITING</p>
+            <h1>Hey, You!</h1>
+            <p class="description">
+                A special surprise has been made just for you.
+                But first, prove that you know the secret nickname! 💌
+            </p>
+
+            <div class="password-box">
+                <input
+                    type="password"
+                    id="passwordInput"
+                    placeholder="Enter your secret nickname..."
+                    autocomplete="off"
+                >
+                <button onclick="checkPassword()" class="primary-btn">
+                    Unlock My Surprise ✨
+                </button>
+                <p id="passwordError" class="error-message"></p>
+            </div>
+
+            <div class="bottom-decoration">Made with a little extra love ♡</div>
+        </div>
+    </section>
+
+    <!-- SCREEN 2: WELCOME -->
+    <section class="screen" id="welcomeScreen">
+        <div class="main-card welcome-card">
+            <div class="big-bow">🎀</div>
+            <p class="eyebrow">SURPRISE UNLOCKED!</p>
+            <h1 class="script-title">Hello, Sabeeha Umar!</h1>
+            <p class="description">
+                Aaj ka din koi aam din nahi hai.
+                Aaj lucky din hai ek aisi shakhsiyat ka jo waqai bohat khaas hai.
+                Aur pata hai kya? Yeh chhoti si duniya aaj sirf tumhari hai! ❤️✨ 
+            </p>
+            <div class="welcome-illustration">🌷 🧸 🌸</div>
+            <button class="primary-btn" onclick="showScreen('giftScreen')">
+                Let's Explore! 💖
+            </button>
+        </div>
+    </section>
+
+    <!-- SCREEN 3: GIFTS -->
+    <section class="screen" id="giftScreen">
+        <div class="content-card">
+            <p class="eyebrow">THREE LITTLE SURPRISES</p>
+            <h1 class="script-title">Choose Your Magic 🎁</h1>
+            <p class="description">Every little box has something waiting inside.</p>
+
+            <div class="gift-grid">
+                <button class="gift-box" onclick="openGift(1)">
+                    <span>🎁</span>
+                    <strong>A Sweet Note</strong>
+                </button>
+
+                <button class="gift-box" onclick="openGift(2)">
+                    <span>💝</span>
+                    <strong>A Little Fun</strong>
+                </button>
+
+                <button class="gift-box" onclick="openGift(3)">
+                    <span>🌸</span>
+                    <strong>A Special Wish</strong>
+                </button>
+            </div>
+
+            <div id="giftMessage" class="message-box hidden"></div>
+
+            <button class="secondary-btn" onclick="showScreen('gameScreen')">
+                Continue the Adventure →
+            </button>
+        </div>
+    </section>
+
+    <!-- SCREEN 4: MINI GAME -->
+    <section class="screen" id="gameScreen">
+        <div class="content-card">
+            <div class="cute-icon">🧸</div>
+            <p class="eyebrow">A LITTLE BIRTHDAY GAME</p>
+            <h1 class="script-title">One Question!</h1>
+
+            <div class="question-card">
+                <h2>What makes a birthday truly special?</h2>
+
+                <button class="answer-btn" onclick="answerQuestion(false)">
+                    🎂 A delicious cake
+                </button>
+
+                <button class="answer-btn" onclick="answerQuestion(false)">
+                    🎁 Lots of presents
+                </button>
+
+                <button class="answer-btn" onclick="answerQuestion(true)">
+                    💗 Being surrounded by love
+                </button>
+
+                <p id="gameResult"></p>
+            </div>
+
+            <button class="secondary-btn" onclick="showScreen('letterScreen')">
+                Read Your Special Letter →
+            </button>
+        </div>
+    </section>
+
+    <!-- SCREEN 5: LETTER -->
+    <section class="screen" id="letterScreen">
+        <div class="content-card letter-card">
+            <div class="letter-icon">💌</div>
+            <p class="eyebrow">A MESSAGE JUST FOR YOU</p>
+            <h1 class="script-title">Dear Sabeeha,</h1>
+
+            <div class="letter-content">
+
+            <div class="english-message">
+                <p>
+                    Some people make the world a little brighter
+                    simply by being themselves. And today is a
+                    beautiful reminder to celebrate you.
+                </p>
+
+                <p>
+                    May your days be filled with happiness,
+                    your heart with peace, and your journey
+                    with countless beautiful moments.
+                </p>
+
+                <p>
+                    Never stop dreaming, laughing, and being
+                    the wonderful person you are.
+                </p>
+            </div>
+
+            <div class="language-divider">
+                ✨ A Little Message in Urdu ✨
+            </div>
+
+            <div class="urdu-message" dir="rtl" lang="ur">
+
+                <p>
+                    کچھ لوگ اپنی موجودگی سے ہی دنیا کو مزید خوبصورت
+                    بنا دیتے ہیں، اور آج کا دن آپ کی خوشیوں کو
+                   منانے کا ایک خاص موقع ہے۔
+                </p>
+
+                <p>
+                    دعا ہے کہ آپ کی زندگی خوشیوں سے بھری رہے،
+                    آپ کے دل کو سکون ملے، اور آپ کا ہر آنے والا
+                    دن خوبصورت یادوں اور کامیابیوں سے روشن ہو۔
+                </p>
+
+                <p>
+                    اپنے خواب دیکھنا، مسکرانا اور اپنی خوبصورت
+                    شخصیت کے ساتھ آگے بڑھنا کبھی نہ چھوڑیں۔
+                </p>
+
+            </div>
+
+            <div class="signature">
+                With lots of warm wishes 💗
+                <br>
+                ڈھیروں نیک تمناؤں کے ساتھ 💗
+            </div>
+
+        </div>
+
+            <button class="secondary-btn" onclick="showScreen('birthdayScreen')">
+                Time for the Birthday Cake! 🎂 →
+            </button>
+        </div>
+    </section>
+
+    <!-- SCREEN 6: MEMORIES -->
+    <section class="screen" id="memoriesScreen">
+        <div class="content-card">
+            <p class="eyebrow">LITTLE MOMENTS, BIG SMILES</p>
+            <h1 class="script-title">A Memory Corner 🌷</h1>
+            <p class="description">
+                Every beautiful memory deserves a special place.
+            </p>
+
+            <div class="memory-grid">
+                <div class="memory-placeholder">
+                    <span>📷</span>
+                    <p>Memory One</p>
+                </div>
+                <div class="memory-placeholder">
+                    <span>🌸</span>
+                    <p>Memory Two</p>
+                </div>
+                <div class="memory-placeholder">
+                    <span>💕</span>
+                    <p>Memory Three</p>
+                </div>
+            </div>
+
+            <button class="secondary-btn" onclick="showScreen('birthdayScreen')">
+                It's Celebration Time! 🎂 →
+            </button>
+        </div>
+    </section>
+
+    <!-- SCREEN 6: INTERACTIVE BIRTHDAY CAKE -->
+    <section class="screen" id="birthdayScreen">
+
+        <div class="content-card finale-card">
+
+            <p class="eyebrow">YOUR SPECIAL MOMENT</p>
+
+            <h1 class="script-title">A Cake Just For You!</h1>
+
+            <p class="description">
+                Sabeeha, your birthday cake is waiting!
+                But there's one thing left to do...
+                Jaldi say Cake Kato Ywrr! 💗
+            </p>
+
+            <div class="interactive-cake-area">
+
+                <div class="cake-stage">
+
+                    <div class="cake-knife" id="cakeKnife">
+                        🔪
+                    </div>
+
+                    <div class="cake3d" id="cakeWrapper">
+
+                        <!-- LEFT HALF -->
+                        <div class="cake-half3d left-half3d">
+                            <div class="sponge-layer"></div>
+                            <div class="cream-layer"></div>
+                            <div class="sponge-layer"></div>
+                            <div class="cream-layer"></div>
+                            <div class="sponge-layer"></div>
+                            <div class="frosting-side"></div>
+                        </div>
+
+                        <!-- RIGHT HALF -->
+                        <div class="cake-half3d right-half3d">
+                            <div class="sponge-layer"></div>
+                            <div class="cream-layer"></div>
+                            <div class="sponge-layer"></div>
+                            <div class="cream-layer"></div>
+                            <div class="sponge-layer"></div>
+                            <div class="frosting-side"></div>
+                        </div>
+
+                        <!-- TOP DECORATION -->
+                        <div class="cake-top3d">
+                            <div class="cake-top-half left-top">
+                                <span class="strawberry s1">🍓</span>
+                                <span class="strawberry s2">🍓</span>
+                                <span class="cake-heart">💗</span>
+                            </div>
+
+                            <div class="cake-top-half right-top">
+                                <span class="strawberry s3">🍓</span>
+                                <span class="strawberry s4">🍓</span>
+                                <span class="cake-heart">💕</span>
+                            </div>
+                        </div>
+
+                        <!-- CANDLE -->
+                        <div class="candle3d">
+                            <div class="candle-flame" id="candleFlame"></div>
+                            <div class="candle-wick"></div>
+                            <div class="candle-stick"></div>
+                        </div>
+
+                    </div>
+
+                    <div class="cake-stand">
+                        <div class="stand-top"></div>
+                        <div class="stand-base"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p id="cakeMessage" class="cake-message">
+                Make a wish first, Sabeeha! 🌸
+            </p>
+
+            <button class="primary-btn" id="cutCakeBtn"
+                    onclick="cutCake()">
+                🔪 Cut Your Birthday Cake!
+            </button>
+
+            <button class="secondary-btn hidden"
+                    id="celebrateBtn"
+                    onclick="celebrate()">
+                🎉 Celebrate Your Birthday!
+            </button>
+
+            <div id="finalBirthdayMessage" class="hidden">
+
+                <div class="cake">🎂</div>
+
+                <h1 class="script-title">Happy Birthday!</h1>
+
+                <h2 class="birthday-name">Sabeeha Umar 💗</h2>
+
+                <p class="description">
+                    May your life always bloom with happiness,
+                    your dreams find their way, and your smile
+                    never lose its magic.
+                </p>
+
+                <div class="urdu-message" dir="rtl" lang="ur">
+                    اللہ کرے آپ کی زندگی خوشیوں، محبت اور کامیابیوں
+                    سے بھری رہے۔ آپ کے تمام خواب پورے ہوں اور
+                    آپ کے چہرے کی مسکراہٹ ہمیشہ قائم رہے۔ آمین! 💕
+                </div>
+
+                <div class="final-wish">
+                    Wishing you a day as lovely and wonderful as you are! 🌸
+                </div>
+
+            </div>
+
+            <p class="bottom-decoration">
+                Made with love, just for you ♡
+            </p>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
